@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нужные Мелочи — Интернет-магазин полезных мелочей</title>
+    <meta name="description" content="Широкий выбор полезных мелочей для дома, офиса и автомобиля">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="#/" class="logo" id="logoLink">
+                    <span class="logo-text-blue">Нужные</span>
+                    <span class="logo-text-black">Мелочи</span>
+                </a>
+            </div>
+            
+            <div class="header-search">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="searchInput" 
+                        placeholder="Поиск по названию или артикулу..."
+                        autocomplete="off"
+                    >
+                    <button class="search-clear" id="searchClear" aria-label="Очистить поиск">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-btn" id="notificationsBtn" aria-label="Уведомления">
+                    <i class="fas fa-bell"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контейнер для страниц -->
+    <main id="app" class="main-content">
+        
+        <!-- Главная страница -->
+        <div id="homePage" class="page active-page">
+            <!-- Баннер -->
+            <section class="hero-banner">
+                <div class="hero-content">
+                    <h1 class="hero-title">Полезные мелочи для вашей жизни</h1>
+                    <p class="hero-subtitle">Более 1000 товаров для дома, офиса и автомобиля</p>
+                    <button class="btn btn-primary btn-lg" id="goToCatalog">
+                        <i class="fas fa-shopping-cart"></i>
+                        В каталог
+                    </button>
+                </div>
+                <div class="banner-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </section>
+            
+            <!-- Популярные категории (горизонтальный скролл) -->
+            <section class="categories-section">
+                <h2 class="section-title">Популярные категории</h2>
+                <div class="categories-scroll" id="categoriesScroll"></div>
+            </section>
+            
+            <!-- Рекомендуемые товары -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 class="section-title">Рекомендуем</h2>
+                    <a href="#/catalog" class="show-all-link">
+                        Все <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="recommendedGrid"></div>
+            </section>
+            
+            <!-- Хиты продаж -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 class="section-title">Хиты продаж</h2>
+                    <a href="#/catalog" class="show-all-link">
+                        Все <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="products-grid" id="hitsGrid"></div>
+            </section>
+        </div>
+
+        <!-- Страница каталога -->
+        <div id="catalogPage" class="page">
+            <div class="catalog-container">
+                <!-- Фильтр категорий (горизонтальный скролл чипсов) -->
+                <div class="categories-chips" id="categoriesChips"></div>
+                
+                <div class="products-grid" id="catalogGrid"></div>
+                
+                <div class="empty-search" id="emptySearch" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуйте изменить запрос</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница товара -->
+        <div id="productPage" class="page">
+            <div class="product-container">
+                <nav class="breadcrumbs" id="breadcrumbs"></nav>
+                
+                <div class="product-main">
+                    <div class="product-gallery">
+                        <div class="main-image" id="mainImage"></div>
+                        <div class="thumbnail-list" id="thumbnailList"></div>
+                    </div>
+                    
+                    <div class="product-info">
+                        <div class="product-sku">Артикул: <span id="productSku"></span></div>
+                        <h1 class="product-title" id="productTitle"></h1>
+                        
+                        <div class="product-price-block">
+                            <div class="price-row">
+                                <span class="current-price" id="currentPrice"></span>
+                                <span class="old-price" id="oldPrice"></span>
+                            </div>
+                            <span class="discount-badge" id="discountBadge"></span>
+                        </div>
+                        
+                        <div class="product-status" id="productStatus"></div>
+                        
+                        <div class="product-description-block">
+                            <h3>Описание</h3>
+                            <p id="productDescription"></p>
+                        </div>
+                        
+                        <div class="product-specs-block">
+                            <h3>Характеристики</h3>
+                            <table class="specs-table" id="specsTable"></table>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" id="qtyMinus">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="99">
+                                <button class="qty-btn" id="qtyPlus">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary btn-lg btn-block" id="addToCartBtn">
+                                <i class="fas fa-cart-plus"></i>
+                                В корзину
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg" id="addToFavoritesBtn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="product-reviews-placeholder">
+                            <i class="far fa-comment-dots"></i>
+                            <p>Отзывы временно недоступны. Скоро появятся!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <section class="related-products">
+                    <h3 class="section-title">Похожие товары</h3>
+                    <div class="products-grid" id="relatedGrid"></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Страница избранного -->
+        <div id="favoritesPage" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-heart"></i>
+                Избранное
+            </h1>
+            <div class="favorites-content">
+                <div class="products-grid" id="favoritesGrid"></div>
+                <div class="empty-state" id="favoritesEmpty">
+                    <i class="far fa-heart"></i>
+                    <h3>Список избранного пуст</h3>
+                    <p>Добавляйте товары в избранное, чтобы не потерять их</p>
+                    <a href="#/catalog" class="btn btn-primary">
+                        Перейти в каталог
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница корзины -->
+        <div id="cartPage" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-shopping-cart"></i>
+                Корзина
+            </h1>
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems"></div>
+                
+                <div class="cart-summary" id="cartSummary">
+                    <!-- Индикатор бесплатной доставки -->
+                    <div class="free-shipping-info">
+                        <div class="shipping-progress">
+                            <div class="progress-bar" id="shippingProgress"></div>
+                        </div>
+                        <p class="shipping-text" id="shippingText"></p>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Товары</span>
+                        <span id="summaryItems">0 шт.</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Сумма</span>
+                        <span id="summaryTotal">0 ₽</span>
+                    </div>
+                    <div class="summary-row discount" id="discountRow">
+                        <span>Скидка</span>
+                        <span id="summaryDiscount">0 ₽</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Итого</span>
+                        <span id="summaryFinal">0 ₽</span>
+                    </div>
+                    <button class="btn btn-primary btn-lg btn-block" id="checkoutBtn">
+                        <i class="fas fa-check"></i>
+                        Оформить заказ
+                    </button>
+                </div>
+                
+                <div class="empty-state" id="cartEmpty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Корзина пуста</h3>
+                    <p>Добавьте товары для оформления заказа</p>
+                    <a href="#/catalog" class="btn btn-primary">
+                        Перейти в каталог
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница профиля -->
+        <div id="profilePage" class="page">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar-wrapper">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <input type="file" id="avatarInput" accept="image/*" hidden>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Гость</h2>
+                        <p id="profileStatus">Не авторизован</p>
+                    </div>
+                </div>
+                
+                <!-- Форма авторизации -->
+                <div class="auth-form-container" id="authFormContainer">
+                    <form class="auth-form" id="authForm">
+                        <div class="form-group">
+                            <label for="firstName">Имя *</label>
+                            <input type="text" id="firstName" required placeholder="Введите имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Фамилия *</label>
+                            <input type="text" id="lastName" required placeholder="Введите фамилию">
+                        </div>
+                        <div class="auth-buttons">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt"></i>
+                                Войти
+                            </button>
+                            <button type="button" class="btn btn-outline" id="skipAuthBtn">
+                                Пропустить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Меню профиля (сетка 2x2) -->
+                <div class="profile-menu-grid" id="profileMenuGrid" style="display: none;">
+                    <div class="menu-tile" onclick="Profile.edit()">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Мои данные</span>
+                    </div>
+                    <div class="menu-tile" onclick="showModal({title: 'Мои заказы', content: '<p class=\'confirm-message\'>Нет заказов</p>', buttons: [{text: 'Закрыть', primary: true}]})">
+                        <i class="fas fa-box"></i>
+                        <span>Мои заказы</span>
+                    </div>
+                    <div class="menu-tile" onclick="Router.navigate('/favorites')">
+                        <i class="fas fa-heart"></i>
+                        <span>Избранное</span>
+                    </div>
+                    <div class="menu-tile" onclick="showModal({title: 'Мои отзывы', content: '<p class=\'confirm-message\'>Скоро появятся!</p>', buttons: [{text: 'Закрыть', primary: true}]})">
+                        <i class="fas fa-star"></i>
+                        <span>Мои отзывы</span>
+                    </div>
+                </div>
+                
+                <!-- История просмотров -->
+                <section class="profile-section" id="historySection">
+                    <h3>
+                        <i class="fas fa-history"></i>
+                        История просмотров
+                    </h3>
+                    <div class="history-list" id="historyList"></div>
+                </section>
+                
+                <!-- Кнопка выхода -->
+                <div class="profile-actions" id="profileActions" style="display: none;">
+                    <button class="btn btn-outline btn-block" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница истории просмотров -->
+        <div id="historyPage" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-history"></i>
+                История просмотров
+            </h1>
+            <div class="history-content">
+                <div class="products-grid" id="historyGrid"></div>
+                <div class="empty-state" id="historyEmpty">
+                    <i class="far fa-clock"></i>
+                    <h3>История пуста</h3>
+                    <p>Просмотренные товары появятся здесь</p>
+                    <a href="#/catalog" class="btn btn-primary">
+                        Перейти в каталог
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Нижнее меню навигации (5 пунктов) -->
+    <nav class="bottom-nav" id="bottomNav">
+        <a href="#/" class="nav-item active" data-page="home">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="#/catalog" class="nav-item" data-page="catalog">
+            <i class="fas fa-list"></i>
+            <span>Каталог</span>
+        </a>
+        <a href="#/favorites" class="nav-item" data-page="favorites">
+            <i class="fas fa-heart"></i>
+            <span class="nav-badge" id="favoritesBadge">0</span>
+            <span>Избранное</span>
+        </a>
+        <a href="#/cart" class="nav-item" data-page="cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="nav-badge" id="cartBadge">0</span>
+            <span>Корзина</span>
+        </a>
+        <a href="#/profile" class="nav-item" data-page="profile">
+            <i class="fas fa-user"></i>
+            <span>Профиль</span>
+        </a>
+    </nav>
+
+    <!-- Модальное окно чата -->
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-headset"></i>
+                    <span>Поддержка</span>
+                </div>
+                <button class="chat-close" id="chatClose" aria-label="Закрыть чат">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages"></div>
+            
+            <div class="chat-input-area">
+                <div class="file-preview" id="filePreview"></div>
+                <div class="input-row">
+                    <button class="attach-btn" id="attachBtn" aria-label="Прикрепить файл">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="fileInput" hidden multiple>
+                    <input 
+                        type="text" 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="Введите сообщение..."
+                        autocomplete="off"
+                    >
+                    <button class="send-btn" id="sendBtn" aria-label="Отправить">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно (универсальное) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <!-- Модальное окно просмотра изображения -->
+    <div class="image-modal-overlay" id="imageModalOverlay" onclick="this.classList.remove('active')">
+        <div class="image-modal" onclick="event.stopPropagation()">
+            <button class="image-modal-close" onclick="document.getElementById('imageModalOverlay').classList.remove('active')">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="" id="imageModalImg">
+        </div>
+    </div>
+
+    <!-- Подключение скриптов -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/productDetail.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
